@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Dice</title>
+
+<style>
+
+body{
+background:#a9d6ff; /* light blue background */
+color:white;
+font-family:Arial;
+text-align:center;
+margin-top:60px;
+}
+
+/* BLUE BOX */
+#diceBox{
+background:#1e6cff;
+width:350px;
+margin:auto;
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+#diceContainer{
+font-size:90px;
+margin:20px 0;
+}
+
+/* dice */
+.dice{
+margin:10px;
+}
+
+/* color buttons */
+.colorBtn{
+width:35px;
+height:35px;
+border-radius:50%;
+border:none;
+margin:5px;
+cursor:pointer;
+}
+
+/* dropdown */
+select{
+padding:8px;
+font-size:16px;
+margin:10px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff4444;
+color:white;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎲 Online Dice</h1>
+
+<div id="diceBox">
+
+<div>
+Dice Amount:
+<select id="diceAmount">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+</div>
+
+<div id="diceContainer">⚀</div>
+
+<button onclick="rollDice()">Roll Dice</button>
+
+<br><br>
+
+<div>
+Color:
+<button class="colorBtn" style="background:red" onclick="setColor('red')"></button>
+<button class="colorBtn" style="background:orange" onclick="setColor('orange')"></button>
+<button class="colorBtn" style="background:yellow" onclick="setColor('yellow')"></button>
+<button class="colorBtn" style="background:green" onclick="setColor('green')"></button>
+<button class="colorBtn" style="background:blue" onclick="setColor('blue')"></button>
+<button class="colorBtn" style="background:purple" onclick="setColor('purple')"></button>
+</div>
+
+</div>
+
+<script>
+
+let selectedColor = "red"
+
+function rollDice(){
+
+let amount = document.getElementById("diceAmount").value
+let container = document.getElementById("diceContainer")
+
+container.innerHTML = ""
+
+for(let i=0;i<amount;i++){
+
+let dice = document.createElement("span")
+dice.innerText = "⚀"  // always 1
+dice.className = "dice"
+dice.style.color = selectedColor
+
+container.appendChild(dice)
+
+}
+
+}
+
+function setColor(color){
+
+selectedColor = color
+rollDice()
+
+}
+
+rollDice()
+
+</script>
+
+</body>
+</html>
